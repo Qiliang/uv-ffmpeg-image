@@ -2,7 +2,7 @@
 
 基于 [`astral/uv`](https://hub.docker.com/r/astral/uv) 官方镜像，额外安装 `ffmpeg`，时区设为 `Asia/Shanghai`。
 
-镜像通过 GitHub Actions 自动构建并推送到 GitHub Container Registry (GHCR)。
+镜像通过 GitHub Actions 自动构建并推送到 [Docker Hub](https://hub.docker.com)。
 
 ## 版本 tag
 
@@ -23,21 +23,21 @@
 
 ## 拉取镜像
 
-将 `<owner>/<repo>` 替换为实际仓库路径：
+将 `<dockerhub-user>` 替换为你的 Docker Hub 用户名：
 
 ```bash
-docker pull ghcr.io/<owner>/<repo>:python3.11-trixie
-docker pull ghcr.io/<owner>/<repo>:python3.14-trixie
+docker pull <dockerhub-user>/uv-ffmpeg-image:python3.11-trixie
+docker pull <dockerhub-user>/uv-ffmpeg-image:python3.14-trixie
 ```
 
 ## 本地构建
 
 ```bash
 # Python 3.11
-docker build --build-arg UV_TAG=python3.11-trixie -t uv-ffmpeg:python3.11-trixie .
+docker build --build-arg UV_TAG=python3.11-trixie -t uv-ffmpeg-image:python3.11-trixie .
 
 # Python 3.14
-docker build --build-arg UV_TAG=python3.14-trixie -t uv-ffmpeg:python3.14-trixie .
+docker build --build-arg UV_TAG=python3.14-trixie -t uv-ffmpeg-image:python3.14-trixie .
 ```
 
 ## Dockerfile
@@ -58,4 +58,6 @@ RUN apt-get update \
 - Workflow: `.github/workflows/docker-publish.yml`
 - 触发条件：推送到 `main`/`master`、创建 `v*` tag、手动触发
 - PR 仅构建不推送
-- 包权限：仓库需开启 GitHub Actions 写入 packages（默认 `GITHUB_TOKEN` 即可）
+- 仓库 Secrets 需配置：
+  - `DOCKERHUB_USERNAME`：Docker Hub 用户名
+  - `DOCKERHUB_TOKEN`：Docker Hub Access Token（[创建入口](https://hub.docker.com/settings/security)）
